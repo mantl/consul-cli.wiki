@@ -34,13 +34,13 @@ consul-cli acl-create [options]
 ### Command Line Options
 
 
-* --management  
+* `--management`  
   When true, create a token that can manage ACLs. Default is `false`
 
-* --name
+* `--name`  
   Opaque to Consul, this should be a meaningful indicator of the ACL's purpose
 
-* --rule
+* `--rule`  
   Policy rules for the ACL token. See [Consul ACL System](https://consul.io/docs/internals/acl.html) for details on ACL rules. The rule is of the form `type:path:policy` where `type` is one of `key` or `service`. The `path` can be blank which then affects all services or all keys. `policy` is one of `read`, `write` or `deny`.
 
 ### Rule examples
@@ -176,13 +176,13 @@ Usage: consul-cli acl-update [options] token
 ### Command Line Options
 
 
-* --management  
+* `--management`  
   When true, create a token that can manage ACLs. Default is `false`
 
-* --name
+* `--name`  
   Opaque to Consul, this should be a meaningful indicator of the ACL's purpose
 
-* --rule
+* `--rule`  
   Policy rules for the ACL token. See [Consul ACL System](https://consul.io/docs/internals/acl.html) for details on ACL rules. The rule is of the form `type:path:policy` where `type` is one of `key` or `service`. The `path` can be blank which then affects all services or all keys. `policy` is one of `read`, `write` or `deny`.
 
 ### Rule examples
