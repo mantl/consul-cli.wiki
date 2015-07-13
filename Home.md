@@ -1,0 +1,123 @@
+> [Wiki](Home) 
+
+consul-cli is a command line interface to the [Consul](https://www.consul.io) [HTTP API](https://consul.io/docs/agent/http.html)
+
+See one of:
+
+* [Common Command Line Options](#common-command-line-options)
+* [ACL Commands](#acl-commands)
+* [Agent Commands](#agentcommands)
+* [Check Commands](#checkcommands)
+* [Health Commands](#healthcommands)
+* [KV Commands](#kvcommands)
+* [Service Commands](#servicecommands)
+* [Session Commands](#sessioncommands)
+* [Status Commands](#statuscommands)
+
+## Common Command Line Options
+
+* `--consul`  
+  Address of the Consul agent in the form `hostname:port`. The default
+is `127.0.0.1:8500`. Can also be set with the environment variable
+`CONSUL_HTTP_ADDR`
+
+* `--ssl`  
+  Use HTTPS when connecting to the Consul agent. The default is `false`.
+Can also be set with the environment variable `CONSUL_HTTP_SSL`
+
+* `--ssl-verify`  
+  Verify certificates when connecting via SSL. The default is `true`.
+Can also be set with the environment variable `CONSUL_HTTP_SSL_VERIFY`
+
+* `--ssl-cert`  
+  Path to an SSL client certificate to use to authenticate to the consul server. Useful if the consul server "verify_incoming" option is set. 
+
+* `--ssl-ca-cert`
+  Path to a CA certificate file, containing one or more CA certificates to use to validate the certificate sent by the consul server to us. This is a handy alternative to setting --ssl-verify=false if you are using your own CA.
+
+* `--auth`  
+  The basic authentication username (and optional password), separated by a colon.  
+
+* `--token`  
+  The Consul API token
+
+* `--datacenter`  
+  The data center to query. By default the data center of the agent is used.
+
+## ACL Commands
+
+Interface to the [/v1/acl endpoint](https://consul.io/docs/agent/http/acl.html)
+
+* [acl-clone](ACL#acl-clone) - Create a new token from an existing one
+* [acl-create](ACL#acl-create) - Create an ACL
+* [acl-destroy](ACL#acl-destroy) - Destroy an ACL
+* [acl-info](ACL#acl-info) - Query an ACL token
+* [acl-list](ACL#acl-list) - List active ACL tokens
+* [acl-update](ACL#acl-update) - Update an ACL
+
+## Agent Commands
+
+Interface to the [/v1/agent endpoint](https://consul.io/docs/agent/http/agent.html)
+
+* [agent-checks](Agent#agent-checks) - Get the checks the agent is managing
+* [agent-force-leave](Agent#agent-force-leave) - Force the removal of a node
+* [agent-join](Agent#agent-join) - Trigger the local agent to join a node
+* [agent-maintenance](Agent#agent-maintenance) - Manage node maintenance mode
+* [agent-members](Agent#agent-members) - Get the members as seen by the serf agent
+* [agent-self](Agent#agent-self) - Get the node configuration
+* [agent-services](Agent#agent-services) - Get the services the agent is managing
+
+## Check Commands
+
+Interface to the [/v1/agent/check endpoint](https://consul.io/docs/agent/http/agent.html#agent_check_register)
+
+* [check-deregister](Check#check-deregister) - Remove a check from the agent
+* [check-fail](Check#check-fail) - Mark a local check as critical
+* [check-pass](Check#check-pass) - Mark a local check as passing
+* [check-register](Check#check-register) - Register a new local check
+* [check-warn](Check#check-warn) - Mark a local check as warning
+
+## Health Commands
+
+Interface to the [/v1/health endpoint](https://consul.io/docs/agent/http/health.html)
+
+* [health-checks](Health#health-checks) - Get the health checks for a service
+* [health-node](Health#health-node) - Get the health info for a node
+* [health-service](Health#health-service) - Get nodes and health info for a service
+* [health-state](Health#health-state) - Get the checks in a given state
+
+## KV Commands
+
+Interface to the [/v1/kv endpoint](https://consul.io/docs/agent/http/kv.html)
+
+* [kv-delete](KV#kv-delete) - Delete a path
+* [kv-lock](KV#kv-lock) - Lock a node
+* [kv-read](KV#kv-read) - Read a value
+* [kv-unlock](KV#kv-unlock) - Unlock a node
+* [kv-write](KV#kv-write) - Write a value
+
+## Service Commands
+
+Interface to the [/v1/agent/service endpoint](https://consul.io/docs/agent/http/agent.html#agent_service_register)
+
+* [service-deregister](Service#service-deregister) - Remove a service from the agent
+* [service-maintenance](Service#service-maintenance) - Manage maintenance mode on a service
+* [service-register](Service#service-register) - Register a new local service
+
+## Session Commands
+
+Interface to the [/v1/session endpoint](https://consul.io/docs/agent/http/session.html)
+
+* [session-create](Session#session-create) - Create a session
+* [session-destroy](Session#session-destroy) - Destroy a session
+* [session-info](Session#session-info) - Get information on a session
+* [session-list](Session#session-list) - List active sessions for a datacenter
+* [session-node](Session#session-node) - Get active sessions for a node
+* [session-renew](Session#session-renew) - Renew the given session
+
+## Status Commands
+
+Interface to the [/v1/status endpoint](https://consul.io/docs/agent/http/status.html)
+
+* [status-leader](Status#status-leader) - Get the current Raft leader
+* [status-peers](Status#status-peers) - Get the current Raft peer set
