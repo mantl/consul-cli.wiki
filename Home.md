@@ -36,10 +36,10 @@ Can also be set with the environment variable `CONSUL_HTTP_SSL_VERIFY`
   Path to a CA certificate file, containing one or more CA certificates to use to validate the certificate sent by the consul server to us. This is a handy alternative to setting --ssl-verify=false if you are using your own CA.
 
 * `--auth`  
-  The basic authentication username (and optional password), separated by a colon.  
+  The basic authentication username (and optional password), separated by a colon. Can also be set with the environment variable `CONSUL_HTTP_AUTH`
 
 * `--token`  
-  The Consul API token
+  The Consul API token. Can also be set with the environment variable `CONSUL_HTTP_TOKEN`
 
 * `--datacenter`  
   The data center to query. By default the data center of the agent is used.
