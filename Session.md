@@ -37,6 +37,8 @@ $ ./consul-cli session-create --ttl=0
 d385ba9d-696e-4b98-5962-18bad549247e
 ```
 
+---
+
 ## session-destroy
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_destroy)
@@ -55,6 +57,8 @@ Usage: consul-cli session-destroy [options] sessionId
 $ ./consul-cli session-destroy d385ba9d-696e-4b98-5962-18bad549247e
 $
 ```
+
+---
 
 ## session-info
 
@@ -85,6 +89,8 @@ $ ./consul-cli session-info d385ba9d-696e-4b98-5962-18bad549247e
   "TTL": "0"
 }
 ```
+
+---
 
 ## session-list
 
@@ -118,6 +124,8 @@ $ ./consul-cli session-list
 ]
 ```
 
+---
+
 ## session-node
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_node)
@@ -149,6 +157,8 @@ $ ./consul-cli session-node default
   }
 ]
 ```
+
+---
 
 ## session-renew
 
