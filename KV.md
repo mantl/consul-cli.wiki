@@ -26,6 +26,8 @@ $ ./consul-cli kv-read test/key1
 $
 ```
 
+---
+
 ## kv-lock
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
@@ -68,6 +70,8 @@ $ ./consul-cli kv-read --format=prettyjson test/locks
   "Session": "ba7c8cda-d197-a062-4e3e-f9a737237aa1"
 }
 ```
+
+---
 
 ## kv-read
 
@@ -121,6 +125,8 @@ test/node/key1:Value1
 test/node/key2:Value2
 ```
 
+---
+
 ## kv-unlock
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
@@ -146,6 +152,8 @@ Usage: consul-cli kv-unlock [options] path
 ```shell
 $ ./consul-cli kv-unlock --session=ba7c8cda-d197-a062-4e3e-f9a737237aa1 test/locks
 ```
+
+---
 
 ## kv-write
 
