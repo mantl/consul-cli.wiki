@@ -28,6 +28,8 @@ $ ./consul-cli health-checks docker
 ]
 ```
 
+---
+
 ## health-node
 
 [API Reference](https://consul.io/docs/agent/http/health.html#health_node)
@@ -57,6 +59,8 @@ $ ./consul-cli health-node default
   }
 ]
 ```
+
+---
 
 ## health-service
 
@@ -120,6 +124,8 @@ $ ./consul-cli health-service --passing=true docker
   }
 ]
 ```
+
+---
 
 ## health-state
 
