@@ -6,13 +6,13 @@ See one of:
 
 * [Common Command Line Options](#common-command-line-options)
 * [ACL Commands](#acl-commands)
-* [Agent Commands](#agentcommands)
-* [Check Commands](#checkcommands)
-* [Health Commands](#healthcommands)
-* [KV Commands](#kvcommands)
-* [Service Commands](#servicecommands)
-* [Session Commands](#sessioncommands)
-* [Status Commands](#statuscommands)
+* [Agent Commands](#agent-commands)
+* [Check Commands](#check-commands)
+* [Health Commands](#health-commands)
+* [KV Commands](#kv-commands)
+* [Service Commands](#service-commands)
+* [Session Commands](#session-commands)
+* [Status Commands](#status-commands)
 
 ## Common Command Line Options
 
