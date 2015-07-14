@@ -37,9 +37,9 @@ Usage: consul-cli check-register [options] checkName
 
 ```shell
 $ ./consul-cli check-register --id='test:ttl' --ttl=2m testTTL
-
-
 ```
+
+---
 
 ## check-deregister
 
@@ -59,6 +59,8 @@ Usage: consul-cli check-deregister [options] checkId
 $ ./consul-cli check-deregister 'test:ttl'
 $
 ```
+
+---
 
 ## check-pass
 
@@ -95,6 +97,8 @@ $ ./consul-cli agent-checks
   }
 }
 ```
+
+---
 
 ## check-fail
 
@@ -133,6 +137,8 @@ $ ./consul-cli agent-checks
 ```
 
 ## check-warn
+
+---
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_check_warn)
 
