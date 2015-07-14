@@ -17,6 +17,8 @@ $ ./consul-cli service-deregister test:test_service
 $
 ```
 
+---
+
 ## service-maintenance
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_service_maintenance)
@@ -62,6 +64,8 @@ $ ./consul-cli health-service test_service
 $ ./consul-cli service-maintenance --enabled=false test:test_service
 $
 ```
+
+---
 
 ## service-register
 
