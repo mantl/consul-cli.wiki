@@ -17,6 +17,8 @@ $ ./consul-cli status-leader
 10.0.2.15:8300
 ```
 
+---
+
 ## status-peers
 
 [API Reference](https://consul.io/docs/agent/http/status.html#status_peers)
