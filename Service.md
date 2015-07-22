@@ -93,21 +93,14 @@ Usage: consul-cli service-register [options] serviceName
 * `--port=<portNumber>`  
   Network port for the service
 
-* `--check-http=<URL>`  
-  Create an HTTP type check for the service. Only one of `--check-http`, `--check-script` or `--check-ttl` can be specified
-
-* `--check-script=</path/to/script>`  
-  Create a Script type check for the service. Only one of `--check-http`, `--check-script` or `--check-ttl` can be specified
-
-* `--check-ttl=<duration>`  
-  Create a TTL type check for the service. Only one of `--check-http`, `--check-script` or `--check-ttl` can be specified
-
-* `--check-interval=<duration>`  
-  Execution interval for HTTP and Script type checks
+* `--check="[http|script|ttl]:<interval>:[<url>|<command>]"
+  Create a check for for the service. Multiple `--check` options can be specified on the command line
 
 ### Examples
 
 ```shell
-$ ./consul-cli service-register --id=test:test_service --tag=worker --tag=drone test_service
+$ ./consul-cli service-register --id=test:test_service --tag=worker --tag=drone \
+    --check="ttl:30s" --check="http:30s:http://localhost:5000/health" \
+    test_service
 ```
 
