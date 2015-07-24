@@ -155,6 +155,49 @@ $ ./consul-cli kv-unlock --session=ba7c8cda-d197-a062-4e3e-f9a737237aa1 test/loc
 
 ---
 
+## kv-watch
+
+[API Reference](https://consul.io/docs/agent/http/kv.html)
+
+Watch a node for changes. This implements the `?index` HTTP option as a separate
+consul-cli command. The command line arguments and output is the same as the `kv-read`
+command with the addition of the `--wait-index` option.
+
+### Basic Usage
+
+```shell
+Usage: consul-cli kv-watch [options] path
+```
+
+### Command Line Options
+
+* `--fields=<field1,field2,...>`  
+  A comma separated list of fields to display when format is `text`. The default field list is `Value`
+
+* `--format=[text|json|prettyjson]`  
+  Specify the output format. One of `text`, `json` or `prettyjson`
+
+* `--delimiter=<fs>`  
+  String delimiter to separate the fields when the format is `text`. The default is space ' '
+
+* `--header`  
+  When specified, output a header row when the format is `text`. The default is `false`
+
+* `--recurse`  
+  Read all of the nodes 
+
+* `--wait-index=<modifyIndex>`  
+  Use the value of this option as the `WaitIndex`. If the node's `ModifyIndex` is greater than `modifyIndex`, the node is returned. The default value of 0 will immediately return the node if it already exists.
+
+### Examples
+
+```shell
+$ ./consul-cli kv-watch test/node/key1 
+Value1
+```
+
+---
+
 ## kv-write
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
