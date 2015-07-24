@@ -94,6 +94,7 @@ Interface to the [/v1/kv endpoint](https://consul.io/docs/agent/http/kv.html)
 * [kv-lock](KV#kv-lock) - Lock a node
 * [kv-read](KV#kv-read) - Read a value
 * [kv-unlock](KV#kv-unlock) - Unlock a node
+* [kv-watch](KV#kv-watch) - Watch a node for changes
 * [kv-write](KV#kv-write) - Write a value
 
 ## Service Commands
