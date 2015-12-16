@@ -73,10 +73,10 @@ Interface to the [/v1/agent endpoint](https://consul.io/docs/agent/http/agent.ht
 Interface to the [/v1/catalog endpoint](https://consul.io/docs/agent/http/catalog.html)
 
 * [catalog-datacenters](Catalog#catalog-datacenters) - Get all datacenters known by the Consul agent
-* [catalog-node](Catalog#catalog-node) * Get the services provided by a node
-* [catalog-nodes](Catalog#catalog-nodes) * Get all nodes registered in a given DC
-* [catalog-service](Catalog#catalog-service) * Get the nodes providing a service
-* [catalog-services](Catalog#catalog-services) * Get all services registered in a given DC 
+* [catalog-node](Catalog#catalog-node) - Get the services provided by a node
+* [catalog-nodes](Catalog#catalog-nodes) - Get all nodes registered in a given DC
+* [catalog-service](Catalog#catalog-service) - Get the nodes providing a service
+* [catalog-services](Catalog#catalog-services) - Get all services registered in a given DC 
 
 ## Check Commands
 
