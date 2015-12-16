@@ -7,6 +7,7 @@ See one of:
 * [Common Command Line Options](#common-command-line-options)
 * [ACL Commands](#acl-commands)
 * [Agent Commands](#agent-commands)
+* [Catalog Commands](#catalog-commands)
 * [Check Commands](#check-commands)
 * [Health Commands](#health-commands)
 * [KV Commands](#kv-commands)
@@ -66,6 +67,16 @@ Interface to the [/v1/agent endpoint](https://consul.io/docs/agent/http/agent.ht
 * [agent-members](Agent#agent-members) - Get the members as seen by the serf agent
 * [agent-self](Agent#agent-self) - Get the node configuration
 * [agent-services](Agent#agent-services) - Get the services the agent is managing
+
+## Catalog Commands
+
+Interface to the [/v1/catalog endpoint](https://consul.io/docs/agent/http/catalog.html)
+
+* [catalog-datacenters](Catalog#catalog-datacenters) - Get all datacenters known by the Consul agent
+* [catalog-node](Catalog#catalog-node) * Get the services provided by a node
+* [catalog-nodes](Catalog#catalog-nodes) * Get all nodes registered in a given DC
+* [catalog-service](Catalog#catalog-service) * Get the nodes providing a service
+* [catalog-services](Catalog#catalog-services) * Get all services registered in a given DC 
 
 ## Check Commands
 
