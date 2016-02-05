@@ -1,4 +1,15 @@
-## acl-clone
+## Consul /acl endpoint
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [clone](#clone) | Create a new token from an existing one |
+| [create](#clone) | Create an ACL. Requires a management token |
+| [destroy](#destroy) | Destroy an ACL |
+| [info](#info) | Query information about an ACL token |
+| [list](#list) | List all active ACL tokens |
+| [update](#update) | Update an ACL. Will be created if it doesn't exist |
+
+## clone
 
 [API Reference](https://consul.io/docs/agent/http/acl.html#acl_clone)
 
@@ -7,19 +18,19 @@ Create a new ACL token from an existing token. The request is automatically forw
 ### Basic Usage
 
 ```shell
-Usage: consul-cli acl-clone [options] token 
+Usage: consul-cli acl clone [options] token 
 ```
 
 ### Examples:
 
 ```shell
-$ ./consul-cli acl-clone d414c3e6-c498-64fa-5a2e-1a942425a410
+$ ./consul-cli acl clone d414c3e6-c498-64fa-5a2e-1a942425a410
 9c0ac7d1-9a90-f5be-3b21-bf21e1c2c9b7
 ```
 
 ---
 
-## acl-create
+## create
 
 [API Reference](https://consul.io/docs/agent/http/acl.html#acl_create)
 
@@ -28,7 +39,7 @@ Create a new ACL token with the given policy. A management token must be supplie
 ### Basic Usage
 
 ```shell
-consul-cli acl-create [options]
+consul-cli acl create [options]
 ```
 
 ### Command Line Options
@@ -58,7 +69,7 @@ Gives the token read access to all services prefixed with `secure-`
 ### Examples
 
 ```shell
-$ ./consul-cli acl-create --name='test acl' --rule='key:test/node:deny'
+$ ./consul-cli acl create --name='test acl' --rule='key:test/node:deny'
 d414c3e6-c498-64fa-5a2e-1a942425a410
 
 $ ./consul-cli kv-write --token=d414c3e6-c498-64fa-5a2e-1a942425a410 test/node Testing
@@ -67,7 +78,7 @@ Unexpected response code: 403 (Permission denied)
 
 ---
 
-## acl-destroy
+## destroy
 
 [API Reference](https://consul.io/docs/agent/http/acl.html#acl_destroy)
 
@@ -76,18 +87,18 @@ Destroys the given token. A management token must be provided via `CONSUL_HTTP_T
 ### Basic Usage
 
 ```shell
-Usage: consul-cli acl-destroy [options] token
+Usage: consul-cli acl destroy [options] token
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli acl-destroy d414c3e6-c498-64fa-5a2e-1a942425a410
+$ ./consul-cli acl destroy d414c3e6-c498-64fa-5a2e-1a942425a410
 $
 
 ---
 
-## acl-info
+## info
 
 [ API Reference](https://consul.io/docs/agent/http/acl.html#acl_info)
 
@@ -96,13 +107,13 @@ Queries the policy of a given token. A management token must be provided via `CO
 ### Basic Usage
 
 ```shell
-Usage: consul-cli acl-info [options] token
+Usage: consul-cli acl info [options] token
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli acl-info d414c3e6-c498-64fa-5a2e-1a942425a410
+$ ./consul-cli acl info d414c3e6-c498-64fa-5a2e-1a942425a410
 {
   "CreateIndex": 98,
   "ModifyIndex": 98,
@@ -115,7 +126,7 @@ $ ./consul-cli acl-info d414c3e6-c498-64fa-5a2e-1a942425a410
 
 ---
 
-## acl-list
+## list
 
 [API Reference](https://consul.io/docs/agent/http/acl.html#acl_list)
 
@@ -124,13 +135,13 @@ List all of the active tokens. A management token must be provided via `CONSUL_H
 ### Basic Usage
 
 ```shell
-Usage: consul-cli list [options]
+Usage: consul-cli acl list [options]
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli acl-list --token=ccc67226-2462-4804-b944-4d728c7bad03
+$ ./consul-cli acl list --token=ccc67226-2462-4804-b944-4d728c7bad03
 [
   {
     "CreateIndex": 112,
@@ -161,7 +172,7 @@ $ ./consul-cli acl-list --token=ccc67226-2462-4804-b944-4d728c7bad03
 
 ---
 
-## acl-update
+## update
 
 [API Reference](https://consul.io/docs/agent/http/acl.html#acl_update)
 
@@ -170,7 +181,7 @@ Updates the policy of a token. A management token must be provided via `CONSUL_H
 ### Basic Usage
 
 ```shell
-Usage: consul-cli acl-update [options] token
+Usage: consul-cli acl update [options] token
 ```
 
 ### Command Line Options
@@ -200,11 +211,11 @@ Gives the token read access to all services prefixed with `secure-`
 ### Examples
 
 ```shell
-$ ./consul-cli acl-update --rule='key:test/node:deny' \
+$ ./consul-cli acl update --rule='key:test/node:deny' \
     --rule='key:test/node/insecure:write' 9c0ac7d1-9a90-f5be-3b21-bf21e1c2c9b7
 
-$ ./consul-cli kv-write --token=9c0ac7d1-9a90-f5be-3b21-bf21e1c2c9b7 test/node/insecure Testing
+$ ./consul-cli kv write --token=9c0ac7d1-9a90-f5be-3b21-bf21e1c2c9b7 test/node/insecure Testing
 
-$ ./consul-cli kv-read --token=9c0ac7d1-9a90-f5be-3b21-bf21e1c2c9b7 test/node/insecure 
+$ ./consul-cli kv read --token=9c0ac7d1-9a90-f5be-3b21-bf21e1c2c9b7 test/node/insecure 
 Testing
 ```
