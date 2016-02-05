@@ -9,6 +9,7 @@ See one of:
 * [Agent Commands](#agent-commands)
 * [Catalog Commands](#catalog-commands)
 * [Check Commands](#check-commands)
+* [Coordinate Commands](#coordinate-commands)
 * [Health Commands](#health-commands)
 * [KV Commands](#kv-commands)
 * [Service Commands](#service-commands)
