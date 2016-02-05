@@ -95,6 +95,7 @@ Usage: consul-cli acl destroy [options] token
 ```shell
 $ ./consul-cli acl destroy d414c3e6-c498-64fa-5a2e-1a942425a410
 $
+```
 
 ---
 
