@@ -1,4 +1,16 @@
-## agent-checks
+## Consul /agent endpoint
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [checks](#check) | Get the checks the agent is managing |
+| [force-leave](#force-leave) | Force the removal of a node |
+| [join](#join) | Trigger the local agent to join a node |
+| [maintenance](#maintenance) | Manage node maintenance mode |
+| [members](#members) | Get the members as seen by the serf agent |
+| [self](#self) | Get agent configuration |
+| [services](#services) | Get the services the agent is managing |
+
+## checks
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_checks)
 
@@ -7,13 +19,13 @@ Get the checks that the agent is managing
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-checks [options]
+Usage: consul-cli agent checks [options]
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli agent-checks
+$ ./consul-cli agent checks
 {
   "service:docker": {
     "Node": "default",
@@ -30,7 +42,7 @@ $ ./consul-cli agent-checks
 
 ---
 
-## agent-force-leave
+## force-leave
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_force_leave)
 
@@ -39,18 +51,18 @@ Force the removal of a node
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-force-leave [options] nodeName
+Usage: consul-cli agent force-leave [options] nodeName
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli agent-force-leave mi-control-01
+$ ./consul-cli agent force-leave mi-control-01
 ```
 
 ---
 
-## agent-join
+## join
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_join)
 
@@ -59,7 +71,7 @@ Triggers the agent to join a node
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-join [options] nodeName
+Usage: consul-cli agent join [options] nodeName
 ```
 
 ### Command Line Options
@@ -70,12 +82,12 @@ Usage: consul-cli agent-join [options] nodeName
 ### Examples
 
 ```shell
-$ ./consul-cli agent-join mi-control-01
+$ ./consul-cli agent join mi-control-01
 ```
 
 ---
 
-## agent-maintenance
+## maintenance
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_maintenance)
 
@@ -84,7 +96,7 @@ Manages node maintenance mode
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-maintenance [options]
+Usage: consul-cli agent maintenance [options]
 ```
 
 ### Command Line Options
@@ -98,21 +110,21 @@ Usage: consul-cli agent-maintenance [options]
 ### Examples
 
 ```shell
-$ ./consul-cli agent-maintenance --enable=true --reason="Maintenance Testing"
+$ ./consul-cli agent maintenance --enable=true --reason="Maintenance Testing"
 ```
 
 ---
 
-## agent-members
+## members
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_members)
 
-Get the cluster members as seen by the local Serf agent.
+Get the cluster members as seen by the local Serf agent. 
 
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-members [options]
+Usage: consul-cli agent members [options]
 ```
 
 ### Command Line Options
@@ -123,7 +135,7 @@ Usage: consul-cli agent-members [options]
 ### Examples
 
 ```shell
-$ ./consul-cli agent-members
+$ ./consul-cli agent members
 [
   {
     "Name": "default",
@@ -152,7 +164,7 @@ $ ./consul-cli agent-members
 
 ---
 
-## agent-self
+## self
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_self)
 
@@ -161,13 +173,13 @@ Get the local node configuration
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-self [options]
+Usage: consul-cli agent self [options]
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli agent-self
+$ ./consul-cli agent self
 {
   "Config": {
     "ACLDatacenter": "vagrant",
@@ -188,7 +200,7 @@ $ ./consul-cli agent-self
 
 ---
 
-## agent-services
+## services
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_services)
 
@@ -197,13 +209,13 @@ Get services managed by the agent
 ### Basic Usage
 
 ```shell
-Usage: consul-cli agent-services [options]
+Usage: consul-cli agent services [options]
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli agent-services
+$ ./consul-cli agent services
 {
     "docker": {
     "ID": "docker",

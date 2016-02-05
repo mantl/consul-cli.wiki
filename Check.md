@@ -1,4 +1,14 @@
-## check-register
+## Consul /agent/check endpoint
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [deregister](#deregister) |  Remove a check from the agent
+| [fail](#fail) |        Mark a local check as critical
+| [pass](#pass) |        Mark a local check as passing
+| [register](#register) |    Register a new local check
+| [warn](#warn) |        Mark a local check as warning
+
+## register
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_check_register)
 
@@ -7,7 +17,7 @@ Register a check with the agent
 ### Basic Usage
 
 ```shell
-Usage: consul-cli check-register [options] checkName
+Usage: consul-cli check register [options] checkName
 ```
 
 ### Command Line Options
@@ -36,12 +46,12 @@ Usage: consul-cli check-register [options] checkName
 ### Examples
 
 ```shell
-$ ./consul-cli check-register --id='test:ttl' --ttl=2m testTTL
+$ ./consul-cli check register --id='test:ttl' --ttl=2m testTTL
 ```
 
 ---
 
-## check-deregister
+## deregister
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_check_deregister)
 
@@ -50,19 +60,19 @@ Deregisters a check from the agent
 ### Basic Usage
 
 ```shell
-Usage: consul-cli check-deregister [options] checkId
+Usage: consul-cli check deregister [options] checkId
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli check-deregister 'test:ttl'
+$ ./consul-cli check deregister 'test:ttl'
 $
 ```
 
 ---
 
-## check-pass
+## pass
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_check_pass)
 
@@ -71,7 +81,7 @@ Mark a check as `passing`
 ### Basic Usage
 
 ```shell
-Usage: consul-cli check-pass [options] checkId
+Usage: consul-cli check pass [options] checkId
 ```
 
 ### Command Line Options
@@ -82,8 +92,8 @@ Usage: consul-cli check-pass [options] checkId
 ### Examples
 
 ```shell
-$ ./consul-cli check-pass 'test:ttl'
-$ ./consul-cli agent-checks
+$ ./consul-cli check pass 'test:ttl'
+$ ./consul-cli agent checks
 {
   "test:ttl": {
     "Node": "default",
@@ -100,7 +110,7 @@ $ ./consul-cli agent-checks
 
 ---
 
-## check-fail
+## fail
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_check_fail)
 
@@ -109,7 +119,7 @@ Mark a check as `critical`
 ### Basic Usage
 
 ```shell
-Usage: consul-cli check-fail [options] checkId
+Usage: consul-cli check fail [options] checkId
 ```
 
 ### Command Line Options
@@ -120,8 +130,8 @@ Usage: consul-cli check-fail [options] checkId
 ### Examples
 
 ```shell
-$ ./consul-cli check-fail 'test:ttl' 
-$ ./consul-cli agent-checks
+$ ./consul-cli check fail 'test:ttl' 
+$ ./consul-cli agent checks
 {
   "test:ttl": {
     "Node": "default",
@@ -136,7 +146,7 @@ $ ./consul-cli agent-checks
 }
 ```
 
-## check-warn
+## warn
 
 ---
 
@@ -147,7 +157,7 @@ Mark a check as `warning`
 ### Basic Usage
 
 ```shell
-Usage: consul-cli check-warn [options] checkId
+Usage: consul-cli check warn [options] checkId
 ```
 
 ### Command Line Options
@@ -158,8 +168,8 @@ Usage: consul-cli check-warn [options] checkId
 ### Examples
 
 ```shell
-$ ./consul-cli check-warn 'test:ttl' 
-$ ./consul-cli agent-checks
+$ ./consul-cli check warn 'test:ttl' 
+$ ./consul-cli agent checks
 {
   "test:ttl": {
     "Node": "default",

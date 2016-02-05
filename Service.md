@@ -1,4 +1,12 @@
-## service-deregister
+## Consul /agent/service endpoint
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [deregister](#deregister) |  Remove a service from the agent |
+| [maintenance](#maintenance) | Manage maintenance mode of a service |
+| [register](#register) |    Register a new local service |
+
+## deregister
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_service_deregister)
 
@@ -7,19 +15,19 @@ Remove a service from the agent
 ### Basic Usage
 
 ```shell
-Usage: consul-cli service-deregister [options] serviceId
+Usage: consul-cli service deregister [options] serviceId
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli service-deregister test:test_service
+$ ./consul-cli service deregister test:test_service
 $
 ```
 
 ---
 
-## service-maintenance
+## maintenance
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_service_maintenance)
 
@@ -28,7 +36,7 @@ Manage maintenance mode for a service
 ### Basic Usage
 
 ```shell
-Usage: consul-cli service-maintenance [options] serviceId
+Usage: consul-cli service maintenance [options] serviceId
 ```
 
 ### Command Line Options
@@ -42,8 +50,8 @@ Usage: consul-cli service-maintenance [options] serviceId
 ### Examples
 
 ```shell
-$ ./consul-cli service-maintenance test:test_service
-$ ./consul-cli health-service test_service
+$ ./consul-cli service maintenance test:test_service
+$ ./consul-cli health service test_service
 [
   {
   ...
@@ -61,13 +69,13 @@ $ ./consul-cli health-service test_service
     ]
   }
 ]
-$ ./consul-cli service-maintenance --enabled=false test:test_service
+$ ./consul-cli service maintenance --enabled=false test:test_service
 $
 ```
 
 ---
 
-## service-register
+## register
 
 [API Reference](https://consul.io/docs/agent/http/agent.html#agent_service_register)
 
@@ -76,7 +84,7 @@ Register a new service with the agent
 ### Basic Usage
 
 ```shell
-Usage: consul-cli service-register [options] serviceName
+Usage: consul-cli service register [options] serviceName
 ```
 
 ### Command Line Options
@@ -99,7 +107,7 @@ Usage: consul-cli service-register [options] serviceName
 ### Examples
 
 ```shell
-$ ./consul-cli service-register --id=test:test_service --tag=worker --tag=drone \
+$ ./consul-cli service register --id=test:test_service --tag=worker --tag=drone \
     --check="ttl:30s" --check="http:30s:http://localhost:5000/health" \
     test_service
 ```

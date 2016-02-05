@@ -72,7 +72,7 @@ Gives the token read access to all services prefixed with `secure-`
 $ ./consul-cli acl create --name='test acl' --rule='key:test/node:deny'
 d414c3e6-c498-64fa-5a2e-1a942425a410
 
-$ ./consul-cli kv-write --token=d414c3e6-c498-64fa-5a2e-1a942425a410 test/node Testing
+$ ./consul-cli kv write --token=d414c3e6-c498-64fa-5a2e-1a942425a410 test/node Testing
 Unexpected response code: 403 (Permission denied)
 ```
 

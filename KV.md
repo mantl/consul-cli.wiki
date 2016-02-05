@@ -1,4 +1,15 @@
-## kv-delete
+## Consul /kv endpoint
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [delete](#delete) |      Delete a given path from the K/V |
+| [lock](#lock) |        Acquire a lock on a given path |
+| [read](#read) |        Read a value from a given path |
+| [unlock](#unlock) |      Release a lock on a given path |
+| [watch](#watch) |       Watch for changes to a K/V path |
+| [write](#write) |       Write a value to a given path |
+
+## delete
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
 
@@ -7,7 +18,7 @@ Delete a given path from the K/V store
 ### Basic Usage
 
 ```shell
-Usage: consul-cli kv-delete [options] path
+Usage: consul-cli kv delete [options] path
 ```
 
 ### Command Line Options
@@ -21,14 +32,14 @@ Usage: consul-cli kv-delete [options] path
 ### Examples
 
 ```shell
-$ ./consul-cli kv-delete --recurse test
-$ ./consul-cli kv-read test/key1
+$ ./consul-cli kv delete --recurse test
+$ ./consul-cli kv read test/key1
 $
 ```
 
 ---
 
-## kv-lock
+## lock
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
 
@@ -37,7 +48,7 @@ Acquire a lock on the given path
 ### Basic Usage
 
 ```shell
-Usage: consul-cli kv-lock [options] path
+Usage: consul-cli kv lock [options] path
 ```
 
 ### Command Line Options
@@ -57,9 +68,9 @@ Usage: consul-cli kv-lock [options] path
 ### Examples
 
 ```shell
-$ ./consul-cli kv-lock --ttl=0 test/locks
+$ ./consul-cli kv lock --ttl=0 test/locks
 ba7c8cda-d197-a062-4e3e-f9a737237aa1
-$ ./consul-cli kv-read --format=prettyjson test/locks
+$ ./consul-cli kv read --format=prettyjson test/locks
 {
   "Key": "test/locks",
   "CreateIndex": 386,
@@ -73,7 +84,7 @@ $ ./consul-cli kv-read --format=prettyjson test/locks
 
 ---
 
-## kv-read
+## read
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
 
@@ -82,7 +93,7 @@ Retrieve the given path from the K/V store
 ### Basic Usage
 
 ```shell
-Usage: consul-cli kv-read [options] path
+Usage: consul-cli kv read [options] path
 ```
 
 ### Command Line Options
@@ -105,9 +116,9 @@ Usage: consul-cli kv-read [options] path
 ### Examples
 
 ```shell
-$ ./consul-cli kv-read test/node/key1 
+$ ./consul-cli kv read test/node/key1 
 Value1
-$ ./consul-cli kv-read --format=prettyjson test/node/key2 
+$ ./consul-cli kv read --format=prettyjson test/node/key2 
 {
   "Key": "test/node/key2",
   "CreateIndex": 317,
@@ -117,7 +128,7 @@ $ ./consul-cli kv-read --format=prettyjson test/node/key2
   "Value": "Value2",
   "Session": ""
 }
-$ ./consul-cli kv-read --recurse --fields=key,value --header \
+$ ./consul-cli kv read --recurse --fields=key,value --header \
     --format=text --delimiter=: test/node
 #key:value
 test/node/deep/key3:Value3
@@ -127,7 +138,7 @@ test/node/key2:Value2
 
 ---
 
-## kv-unlock
+## unlock
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
 
@@ -136,13 +147,13 @@ Release the lock on a given path
 ### Basic Usage
 
 ```shell
-Usage: consul-cli kv-unlock [options] path
+Usage: consul-cli kv unlock [options] path
 ```
 
 ### Command Line Options
 
 * `--session` (* Required)    
-  The session ID of the lock holder. This is returned from the `consul-cli kv-lock` command.
+  The session ID of the lock holder. This is returned from the `consul-cli kv lock` command.
 
 * `--no-destroy`  
   When set, the session is not destroyed. By default the session is destroyed when the lock is released
@@ -150,23 +161,23 @@ Usage: consul-cli kv-unlock [options] path
 ### Examples
 
 ```shell
-$ ./consul-cli kv-unlock --session=ba7c8cda-d197-a062-4e3e-f9a737237aa1 test/locks
+$ ./consul-cli kv unlock --session=ba7c8cda-d197-a062-4e3e-f9a737237aa1 test/locks
 ```
 
 ---
 
-## kv-watch
+## watch
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
 
 Watch a node for changes. This implements the `?index` HTTP option as a separate
-consul-cli command. The command line arguments and output is the same as the `kv-read`
+consul-cli command. The command line arguments and output is the same as the `kv read`
 command with the addition of the `--wait-index` option.
 
 ### Basic Usage
 
 ```shell
-Usage: consul-cli kv-watch [options] path
+Usage: consul-cli kv watch [options] path
 ```
 
 ### Command Line Options
@@ -192,13 +203,13 @@ Usage: consul-cli kv-watch [options] path
 ### Examples
 
 ```shell
-$ ./consul-cli kv-watch test/node/key1 
+$ ./consul-cli kv watch test/node/key1 
 Value1
 ```
 
 ---
 
-## kv-write
+## write
 
 [API Reference](https://consul.io/docs/agent/http/kv.html)
 
@@ -207,7 +218,7 @@ Write a value to the given path. The value can be either text or the path to a f
 ### Basic Usage
 
 ```shell
-Usage: consul-cli kv-write [options] path value
+Usage: consul-cli kv write [options] path value
 ```
 
 ### Command Line Options
@@ -221,7 +232,7 @@ Usage: consul-cli kv-write [options] path value
 ### Examples
 
 ```shell
-$ ./consul-cli kv-write test/key1 Value1
-$ ./consul-cli kv-write test/etc/hosts @/etc/hosts
+$ ./consul-cli kv write test/key1 Value1
+$ ./consul-cli kv write test/etc/hosts @/etc/hosts
 ```
 

@@ -1,4 +1,15 @@
-## session-create
+## Consul /session endpoing
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [create](#create) |      Create a new session |
+| [destroy](#destroy) |     Destroy a session |
+| [info](#info) |        Get information on a session |
+| [list](#list) |        List active sessions for a datacenter |
+| [node](#node) |        Get active sessions for a node |
+| [renew](#renew) |       Renew the given session |
+ 
+## create
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_create)
 
@@ -7,7 +18,7 @@ Create new session
 ### Basic Usage
 
 ```shell
-Usage: consul-cli session-list [options]
+Usage: consul-cli session list [options]
 ```
 
 ### Command Line Options
@@ -33,13 +44,13 @@ Usage: consul-cli session-list [options]
 ### Examples
 
 ```shell
-$ ./consul-cli session-create --ttl=0
+$ ./consul-cli session create --ttl=0
 d385ba9d-696e-4b98-5962-18bad549247e
 ```
 
 ---
 
-## session-destroy
+## destroy
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_destroy)
 
@@ -48,19 +59,19 @@ Destroy the given session
 ### Basic Usage
 
 ```shell
-Usage: consul-cli session-destroy [options] sessionId
+Usage: consul-cli session destroy [options] sessionId
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli session-destroy d385ba9d-696e-4b98-5962-18bad549247e
+$ ./consul-cli session destroy d385ba9d-696e-4b98-5962-18bad549247e
 $
 ```
 
 ---
 
-## session-info
+## info
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_info)
 
@@ -69,13 +80,13 @@ Get information on a session
 ### Basic Usage
 
 ```shell
-Usage: consul-cli session-info [options] sessionId
+Usage: consul-cli session info [options] sessionId
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli session-info d385ba9d-696e-4b98-5962-18bad549247e
+$ ./consul-cli session info d385ba9d-696e-4b98-5962-18bad549247e
 {
   "CreateIndex": 462,
   "ID": "d385ba9d-696e-4b98-5962-18bad549247e",
@@ -92,7 +103,7 @@ $ ./consul-cli session-info d385ba9d-696e-4b98-5962-18bad549247e
 
 ---
 
-## session-list
+## list
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_list)
 
@@ -101,13 +112,13 @@ List active sessions for a datacenter
 ### Basic Usage
 
 ```shell
-Usage: consul-cli session-list [options]
+Usage: consul-cli session list [options]
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli session-list 
+$ ./consul-cli session list 
 [
   {
     "CreateIndex": 462,
@@ -126,7 +137,7 @@ $ ./consul-cli session-list
 
 ---
 
-## session-node
+## node
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_node)
 
@@ -135,13 +146,13 @@ Get the active sessions for a node
 ### Basic Usage
 
 ```shell
-Usage: consul-cli session-node [options] nodeName
+Usage: consul-cli session node [options] nodeName
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli session-node default
+$ ./consul-cli session node default
 [
   {
     "CreateIndex": 462,
@@ -160,7 +171,7 @@ $ ./consul-cli session-node default
 
 ---
 
-## session-renew
+## renew
 
 [API Reference](https://consul.io/docs/agent/http/session.html#session_renew)
 
@@ -169,13 +180,13 @@ Renew the given TTL session
 ### Basic Usage
 
 ```shell
-Usage: consul-cli session-renew [options] sessionId
+Usage: consul-cli session renew [options] sessionId
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli session-renew d385ba9d-696e-4b98-5962-18bad549247e
+$ ./consul-cli session renew d385ba9d-696e-4b98-5962-18bad549247e
 {
   "CreateIndex": 462,
   "ID": "d385ba9d-696e-4b98-5962-18bad549247e",

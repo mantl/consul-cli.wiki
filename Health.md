@@ -1,4 +1,13 @@
-## health-checks
+## Consul /health endpoint
+
+| Subcommand | Synopsis |
+| ---------- | -------- |
+| [checks](#checks) |      Get the health checks for a service |
+| [node](#node) |        Get the health info for a node |
+| [service](#service) |     Get the nodes and health info for a service |
+| [state](#state) |       Get the checks in a given state |
+
+## checks
 
 [API Reference](https://consul.io/docs/agent/http/health.html#health_checks)
 
@@ -7,13 +16,13 @@ Get the checks for a service
 ### Basic Usage
 
 ```shell
-Usage: consul-cli health-checks [options] service
+Usage: consul-cli health checks [options] service
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli health-checks docker
+$ ./consul-cli health checks docker
 [
   {
     "Node": "default",
@@ -30,7 +39,7 @@ $ ./consul-cli health-checks docker
 
 ---
 
-## health-node
+## node
 
 [API Reference](https://consul.io/docs/agent/http/health.html#health_node)
 
@@ -39,13 +48,13 @@ Get the health info for a node
 ### Basic Usage
 
 ```shell
-Usage: consul-cli health-node [options] nodeName
+Usage: consul-cli health node [options] nodeName
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli health-node default
+$ ./consul-cli health node default
 [
   {
     "Node": "default",
@@ -62,7 +71,7 @@ $ ./consul-cli health-node default
 
 ---
 
-## health-service
+## service
 
 [API Reference](https://consul.io/docs/agent/http/health.html#health_service)
 
@@ -71,7 +80,7 @@ Get the nodes and health info of a service
 ### Basic Usage
 
 ```shell
-Usage: consul-cli health-service [options] serviceName
+Usage: consul-cli health service [options] serviceName
 ```
 
 ### Command Line Options
@@ -85,7 +94,7 @@ Usage: consul-cli health-service [options] serviceName
 ### Examples
 
 ```shell
-$ ./consul-cli health-service --passing=true docker
+$ ./consul-cli health service --passing=true docker
 [
   {
     "Node": {
@@ -127,7 +136,7 @@ $ ./consul-cli health-service --passing=true docker
 
 ---
 
-## health-state
+## state
 
 [API Reference](https://consul.io/docs/agent/http/health.html#health_state)
 
@@ -136,13 +145,13 @@ Get the checks in a given state
 ### Basic Usage
 
 ```shell
-Usage: consul-cli health-checks [options] (any|unknown|passing|warning|critical)
+Usage: consul-cli health checks [options] (any|unknown|passing|warning|critical)
 ```
 
 ### Examples
 
 ```shell
-$ ./consul-cli health-state passing
+$ ./consul-cli health state passing
 [
   {
     "Node": "default",
