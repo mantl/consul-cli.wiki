@@ -6,7 +6,7 @@
 | [nodes](#nodes)       | Queries for LAN coordinates of Consul servers
 
 
-## coordinate
+## datacenters
 
 [API Reference](https://www.consul.io/docs/agent/http/coordinate.html#coordinate_datacenters)
 
