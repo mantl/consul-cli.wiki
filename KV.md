@@ -3,6 +3,7 @@
 | Subcommand | Synopsis |
 | ---------- | -------- |
 | [delete](#delete) |      Delete a given path from the K/V |
+| [keys](#keys) | List K/V keys |
 | [lock](#lock) |        Acquire a lock on a given path |
 | [read](#read) |        Read a value from a given path |
 | [unlock](#unlock) |      Release a lock on a given path |
@@ -35,6 +36,43 @@ Usage: consul-cli kv delete [options] path
 $ ./consul-cli kv delete --recurse test
 $ ./consul-cli kv read test/key1
 $
+```
+
+---
+
+## keys
+
+[API Reference](https://consul.io.docs/agent/http/kv.html)
+
+List K/V keys
+
+### Basic Usage
+
+```shell
+Usage: consul-cli vk keys [options] path
+```
+
+### Command Line Options
+
+* `--separator=<path_separator>` 
+  Only list keys up to a given separator. 
+
+### Examples
+
+```shell
+$ ./consul-cli kv keys /
+vault/core/audit
+vault/core/auth
+vault/core/keyring
+vault/core/lock
+vault/core/master
+vault/core/mounts
+vault/core/seal-config
+vault/sys/policy/default
+vault/sys/token/salt
+$ ./consul-cli kv keys /vault/ --separator=/
+vault/core/
+vault/sys/
 ```
 
 ---

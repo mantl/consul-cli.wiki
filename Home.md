@@ -110,6 +110,7 @@ Interface to the [/v1/health endpoint](https://consul.io/docs/agent/http/health.
 Interface to the [/v1/kv endpoint](https://consul.io/docs/agent/http/kv.html)
 
 * [kv delete](KV#delete) - Delete a path
+* [ke keys](KV#keys) - List K/V Keys
 * [kv lock](KV#lock) - Lock a node
 * [kv read](KV#read) - Read a value
 * [kv unlock](KV#unlock) - Unlock a node
