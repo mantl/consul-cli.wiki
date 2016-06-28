@@ -40,7 +40,7 @@ $ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries -c
 {"foo":"bar"}
 $ ./consul-cli kv bulkload --json=import.json --prefix=test
 $ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries -c
-{"test/foo":"bar"}
+{"foo":"bar","test/foo":"bar"}
 ```
 
 ---
