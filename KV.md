@@ -34,9 +34,13 @@ Usage: consul-cli kv bulkload [options]
 ### Examples
 
 ```shell
-echo '{ "foo": "bar" }' > import.json
+$ echo '{"foo":"bar"}' > import.json
 $ ./consul-cli kv bulkload --json=import.json
+$ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries -c
+{"foo":"bar"}
 $ ./consul-cli kv bulkload --json=import.json --prefix=test
+$ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries -c
+{"test/foo":"bar"}
 ```
 
 ---
