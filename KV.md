@@ -36,11 +36,16 @@ Usage: consul-cli kv bulkload [options]
 ```shell
 $ echo '{"foo":"bar"}' > import.json
 $ ./consul-cli kv bulkload --json=import.json
-$ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries -c
-{"foo":"bar"}
+$ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries
+{
+  "foo": "bar"
+}
 $ ./consul-cli kv bulkload --json=import.json --prefix=test
-$ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries -c
-{"foo":"bar","test/foo":"bar"}
+$ ./consul-cli kv read "" --recurse=true --format=json | jq from_entries
+{
+  "foo": "bar",
+  "test/foo": "bar"
+}
 ```
 
 ---
