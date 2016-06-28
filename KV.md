@@ -2,6 +2,7 @@
 
 | Subcommand | Synopsis |
 | ---------- | -------- |
+| [bulkload](#bulkload) |      Bulkload value to the K/V store |
 | [delete](#delete) |      Delete a given path from the K/V |
 | [keys](#keys) | List K/V keys |
 | [lock](#lock) |        Acquire a lock on a given path |
@@ -9,6 +10,36 @@
 | [unlock](#unlock) |      Release a lock on a given path |
 | [watch](#watch) |       Watch for changes to a K/V path |
 | [write](#write) |       Write a value to a given path |
+
+## bulkload
+
+[API Reference](https://consul.io/docs/agent/http/kv.html)
+
+Bulkload value to the K/V store
+
+### Basic Usage
+
+```shell
+Usage: consul-cli kv bulkload [options]
+```
+
+### Command Line Options
+
+* `--json=<file>`  
+  Path to a JSON file to import
+
+* `--prefix=<prefix>`  
+  When specified, prefix all keys with this path
+
+### Examples
+
+```shell
+echo '{ "foo": "bar" }' > import.json
+$ ./consul-cli kv bulkload --json=import.json
+$ ./consul-cli kv bulkload --json=import.json --prefix=test
+```
+
+---
 
 ## delete
 
